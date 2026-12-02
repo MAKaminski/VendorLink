@@ -2,7 +2,7 @@
 
 import { useEffect } from 'react';
 
-const PROD_HOSTS = ['vendor-link-web.vercel.app'];
+const PROD_HOSTS = ['vendor-link-web-sepia.vercel.app', 'vendor-link-web.vercel.app'];
 const POSTHOG_KEY = process.env.NEXT_PUBLIC_POSTHOG_KEY || '';
 
 function readInternalFlag(): string | null {
