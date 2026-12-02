@@ -6,6 +6,14 @@ const config: NextConfig = {
   transpilePackages: ['@vendorlink/core', '@vendorlink/db', '@vendorlink/resolver', '@vendorlink/email', '@vendorlink/adapters'],
   serverExternalPackages: ['postgres'],
   eslint: { ignoreDuringBuilds: true },
+  skipTrailingSlashRedirect: true,
+  async rewrites() {
+    return [
+      { source: '/ingest/static/:path*', destination: 'https://us-assets.i.posthog.com/static/:path*' },
+      { source: '/ingest/array/:path*', destination: 'https://us-assets.i.posthog.com/array/:path*' },
+      { source: '/ingest/:path*', destination: 'https://us.i.posthog.com/:path*' },
+    ];
+  },
 };
 
 export default config;
